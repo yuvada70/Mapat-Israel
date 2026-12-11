@@ -1,0 +1,18 @@
+# Blueprint לפריסה ב-Render: שירות web אחד שנבנה מה-Dockerfile
+services:
+  - type: web
+    name: escape-room
+    runtime: docker
+    dockerfilePath: ./Dockerfile
+    dockerContext: .
+    # free: חינם, אבל השרת "נרדם" אחרי כ-15 דקות בלי תעבורה.
+    # פתחו את האתר כמה דקות לפני האירוע כדי להעיר אותו.
+    plan: free
+    region: frankfurt
+    healthCheckPath: /healthz
+    envVars:
+      - key: NODE_ENV
+        value: production
+      # הסיסמה למסך המנהל. Render יבקש ממכם להקליד אותה בזמן היצירה.
+      - key: ADMIN_PASSWORD
+        sync: false
